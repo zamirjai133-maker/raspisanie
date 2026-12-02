@@ -6,13 +6,13 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.widget.RemoteViews;
 
 public class ScheduleWidget extends AppWidgetProvider {
 
-    private static final int DARK = 0xFF14172F;
-    private static final int WHITE = 0xFFFFFFFF;
+    private static final int TEXT_TODAY = 0xFF111113;
+    private static final int TEXT_NORMAL = 0xFFE4E4E7;
+    private static final int TEXT_HEADER = 0xB3FFFFFF;
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
@@ -49,18 +49,15 @@ public class ScheduleWidget extends AppWidgetProvider {
 
             int h = viewId(c, "h" + d);
             rv.setTextViewText(h, Schedule.DAYS[d]);
-            rv.setColorStateList(h, "setBackgroundTintList",
-                    ColorStateList.valueOf(isToday ? Schedule.DAY_COLORS[d] : 0x26FFFFFF));
-            rv.setTextColor(h, isToday ? DARK : 0xCCFFFFFF);
+            rv.setInt(h, "setBackgroundResource", isToday ? R.drawable.cell_today : R.drawable.hdr_normal);
+            rv.setTextColor(h, isToday ? TEXT_TODAY : TEXT_HEADER);
 
             for (int r = 0; r < 7; r++) {
                 String[] lesson = Schedule.WEEK[d][r];
                 int cell = viewId(c, "c" + d + r);
-                int base = Schedule.color(lesson[0]);
                 rv.setTextViewText(cell, Schedule.widgetLabel(lesson));
-                rv.setColorStateList(cell, "setBackgroundTintList",
-                        ColorStateList.valueOf(isToday ? base : ((base & 0x00FFFFFF) | 0x59000000)));
-                rv.setTextColor(cell, isToday ? DARK : WHITE);
+                rv.setInt(cell, "setBackgroundResource", isToday ? R.drawable.cell_today : R.drawable.cell_normal);
+                rv.setTextColor(cell, isToday ? TEXT_TODAY : TEXT_NORMAL);
             }
         }
 

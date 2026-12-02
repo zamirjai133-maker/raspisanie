@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
         int today = Schedule.todayIndex();
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF141733);
+        scroll.setBackgroundColor(0xFF0B0B0C);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -41,9 +41,9 @@ public class MainActivity extends Activity {
         scroll.addView(root, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        root.addView(text("Расписание", 32, 0xFFFFFFFF, true));
+        root.addView(text("Расписание", 32, 0xFFF2F2F4, true));
 
-        TextView hint = text("Виджет: зажмите пустое место на рабочем столе → Виджеты → Расписание", 14, 0x99FFFFFF, false);
+        TextView hint = text("Виджет: зажмите пустое место на рабочем столе → Виджеты → Расписание", 14, 0x80FFFFFF, false);
         hint.setPadding(0, dp(4), 0, dp(8));
         root.addView(hint);
 
@@ -52,15 +52,20 @@ public class MainActivity extends Activity {
 
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.VERTICAL);
-            card.setPadding(dp(16), dp(14), dp(16), dp(14));
-            GradientDrawable bg = new GradientDrawable();
-            bg.setCornerRadius(dp(20));
-            bg.setColor(isToday ? 0x33FFFFFF : 0x1AFFFFFF);
-            if (isToday) bg.setStroke(dp(2), Schedule.DAY_COLORS[d]);
+            card.setPadding(dp(18), dp(14), dp(18), dp(14));
+            GradientDrawable bg = new GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    isToday ? new int[]{0xFFF6F6F7, 0xFFB4B4B9} : new int[]{0xFF2C2C30, 0xFF161618});
+            bg.setCornerRadius(dp(24));
+            bg.setStroke(dp(1), isToday ? 0x80FFFFFF : 0x2EFFFFFF);
             card.setBackground(bg);
 
+            int titleColor = isToday ? 0xFF111113 : 0xFFF2F2F4;
+            int numColor = isToday ? 0x80111113 : 0x73FFFFFF;
+            int nameColor = isToday ? 0xFF111113 : 0xFFDADADD;
+
             String title = Schedule.DAYS_FULL[d] + (isToday ? " · сегодня" : "");
-            TextView dayTitle = text(title, 18, Schedule.DAY_COLORS[d], true);
+            TextView dayTitle = text(title, 18, titleColor, true);
             dayTitle.setPadding(0, 0, 0, dp(6));
             card.addView(dayTitle);
 
@@ -72,13 +77,11 @@ public class MainActivity extends Activity {
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setPadding(0, dp(3), 0, dp(3));
 
-                TextView num = text(String.valueOf(r + 1), 14, 0x80FFFFFF, true);
+                TextView num = text(String.valueOf(r + 1), 14, numColor, true);
                 num.setGravity(Gravity.CENTER);
                 row.addView(num, new LinearLayout.LayoutParams(dp(26), ViewGroup.LayoutParams.WRAP_CONTENT));
 
-                TextView name = text(Schedule.appLabel(lesson), 16, Schedule.color(lesson[0]), true);
-                row.addView(name);
-
+                row.addView(text(Schedule.appLabel(lesson), 16, nameColor, false));
                 card.addView(row);
             }
 
