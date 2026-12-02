@@ -89,8 +89,8 @@ final class Schedule {
     static final int SWITCH_MINUTE = 50;
     /** Начало уроков 8:30. */
     static final int SCHOOL_START = 8 * 60 + 30;
-    /** Перемена между уроками, минут. Сейчас 0 — поменяйте, если перемены есть. */
-    static final int BREAK_MIN = 0;
+    /** Перемена между уроками, минут. */
+    static final int BREAK_MIN = 5;
 
     private static int lessonLength(int r) {
         return r < 5 ? 40 : 45;   // уроки 1–5 по 40 минут, 6–7 по 45
