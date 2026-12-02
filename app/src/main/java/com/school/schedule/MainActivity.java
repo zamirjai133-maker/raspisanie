@@ -30,7 +30,8 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        int today = Schedule.todayIndex();
+        int[] shown = Schedule.shownDay();
+        int today = shown[0];
 
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(0xFF0B0B0C);
@@ -64,7 +65,8 @@ public class MainActivity extends Activity {
             int numColor = isToday ? 0x80111113 : 0x73FFFFFF;
             int nameColor = isToday ? 0xFF111113 : 0xFFDADADD;
 
-            String title = Schedule.DAYS_FULL[d] + (isToday ? " · сегодня" : "");
+            String rel = Schedule.relativeLabel(shown[1]);
+            String title = Schedule.DAYS_FULL[d] + (isToday && !rel.isEmpty() ? " · " + rel : "");
             TextView dayTitle = text(title, 18, titleColor, true);
             dayTitle.setPadding(0, 0, 0, dp(6));
             card.addView(dayTitle);
@@ -81,7 +83,9 @@ public class MainActivity extends Activity {
                 num.setGravity(Gravity.CENTER);
                 row.addView(num, new LinearLayout.LayoutParams(dp(26), ViewGroup.LayoutParams.WRAP_CONTENT));
 
-                row.addView(text(Schedule.appLabel(lesson), 16, nameColor, false));
+                row.addView(text(Schedule.appLabel(lesson), 16, nameColor, false),
+                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.addView(text(Schedule.timeRange(r), 14, numColor, false));
                 card.addView(row);
             }
 
